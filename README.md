@@ -1,4 +1,4 @@
-﻿# Hermes 21C â€” Todos os Conceitos do Hermes
+# Hermes 21C â€” Todos os Conceitos do Hermes
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -8,7 +8,7 @@
 
 Os **21 conceitos do Hermes** (o agente de IA), do mais simples ao mais poderoso, explicados para pessoas comuns â€” com exemplos prÃ¡ticos e diagramas SVG.
 
-ðŸ”— **PÃ¡gina:** https://inematds.github.io/hermes21c/
+ðŸ”— **PÃ¡gina:** https://linnoff88-dev.github.io/
 
 ## O que Ã©
 
@@ -37,7 +37,7 @@ Material **didÃ¡tico e educacional**, nÃ£o oficial. Hermes Ã© um agente de
 
 Baseado no vÃ­deo "Todos os conceitos do Hermes explicados para pessoas comuns".
 
-Parte do [INEMA.CLUB](https://inema.club).
+Parte do [ARCKHÉ AI](https://ARCKHÉ AI).
 </content>
 
 ---
