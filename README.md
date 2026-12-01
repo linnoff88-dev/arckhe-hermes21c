@@ -1,28 +1,24 @@
-# Hermes 21C ê¢â¬â Todos os Conceitos do Hermes
+[![arckhe-hermes21c — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-hermes21c/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# Hermes 21C — Todos os Conceitos do Hermes
 
+Os **21 conceitos do Hermes** (o agente de IA), do mais simples ao mais poderoso, explicados para pessoas comuns — com exemplos práticos e diagramas SVG.
 
-Os **21 conceitos do Hermes** (o agente de IA), do mais simples ao mais poderoso, explicados para pessoas comuns ê¢â¬â com exemplos prêÂ¡ticos e diagramas SVG.
+🔗 **Página:** https://linnoff88-dev.github.io/arckhe-hermes21c/
 
-ê°Å¸ââ **PêÂ¡gina:** https://linnoff88-dev.github.io/
+## O que é
 
-## O que êÂ©
-
-Curso didêÂ¡tico em HTML estêÂ¡tico (Tailwind via CDN, dark/light mode, sem build) que destrincha os 21 conceitos fundamentais do agente Hermes: de "agente, nêÂ£o chatbot" atêÂ© conectar tudo num *operating system* com o Claude Code.
+Curso didático em HTML estático (Tailwind via CDN, dark/light mode, sem build) que destrincha os 21 conceitos fundamentais do agente Hermes: de "agente, não chatbot" até conectar tudo num *operating system* com o Claude Code.
 
 ## Estrutura
 
-3 trilhas êÂ· 21 mêÂ³dulos êÂ· ~7 horas.
+3 trilhas · 21 módulos · ~7 horas.
 
 | Trilha | Cor | Conceitos |
 |--------|-----|-----------|
-| ê°Å¸ÅÂ± **T1 ê¢â¬â Fundamentos** | Emerald | 1. Agente, nêÂ£o chatbot êÂ· 2. O que êÂ© o Hermes êÂ· 3. Um cêÂ©rebro, 22 bocas êÂ· 4. Onde o Hermes vive êÂ· 5. OAuth vs API key êÂ· 6. Escolhendo o modelo êÂ· 7. Local & privado |
-| ê°Å¸Â§Â© **T2 ê¢â¬â Capacidades** | Blue | 8. MemêÂ³ria êÂ· 9. Soul.md êÂ· 10. IntegraêÂ§êÂµes êÂ· 11. AêÂ§êÂµes no computador êÂ· 12. MCPs êÂ· 13. Skills & muscle memory êÂ· 14. 6 teclas de poder |
-| ê°Å¸Å¡â¬ **T3 ê¢â¬â Poder & OperaêÂ§êÂ£o** | Purple | 15. SeguranêÂ§a êÂ· 16. Northstar (goals) êÂ· 17. Sub-agentes êÂ· 18. Heartbeat/cron êÂ· 19. Budget & tokens êÂ· 20. Operating System êÂ· 21. One brain (Hermes + Claude Code) |
+| 🌱 **T1 — Fundamentos** | Emerald | 1. Agente, não chatbot · 2. O que é o Hermes · 3. Um cérebro, 22 bocas · 4. Onde o Hermes vive · 5. OAuth vs API key · 6. Escolhendo o modelo · 7. Local & privado |
+| 🧩 **T2 — Capacidades** | Blue | 8. Memória · 9. Soul.md · 10. Integrações · 11. Ações no computador · 12. MCPs · 13. Skills & muscle memory · 14. 6 teclas de poder |
+| 🚀 **T3 — Poder & Operação** | Purple | 15. Segurança · 16. Northstar (goals) · 17. Sub-agentes · 18. Heartbeat/cron · 19. Budget & tokens · 20. Operating System · 21. One brain (Hermes + Claude Code) |
 
 ## Como rodar localmente
 
@@ -33,16 +29,9 @@ python3 -m http.server 8000
 
 ## Aviso
 
-Material **didêÂ¡tico e educacional**, nêÂ£o oficial. Hermes êÂ© um agente de IA self-hosted de terceiros; comandos como `/model`, `/queue`, `/background`, `/compress`, `/goal` sêÂ£o ilustrativos do fluxo descrito.
+Material **didático e educacional**, não oficial. Hermes é um agente de IA self-hosted de terceiros; comandos como `/model`, `/queue`, `/background`, `/compress`, `/goal` são ilustrativos do fluxo descrito.
 
-Baseado no vêÂ­deo "Todos os conceitos do Hermes explicados para pessoas comuns".
+Baseado no vídeo "Todos os conceitos do Hermes explicados para pessoas comuns".
 
-Parte do [ARCKHê AI](https://ARCKHê AI).
+Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-hermes21c).
 </content>
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
