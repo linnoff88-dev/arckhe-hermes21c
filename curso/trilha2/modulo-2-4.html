@@ -1,359 +1,40 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 2.4 · Ações no Computador | Hermes 21C</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37,99,235,0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220,38,38,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(220,38,38,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/modulo-2-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha2/modulo-2-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operaçêo</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span>
-<span class="text-blue-400">Módulo 2.4</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🖥️ Ações no Computador</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">"Browser, bash, cursor real." Como vive no seu PC, o Hermes nêo só responde — ele age: cria arquivos, navega com visêo de tela, executa comandos e move o cursor de verdade. Poder real, que pede responsabilidade.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">22</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Interm.</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">📂 Cria e organiza arquivos no desktop</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Como o Hermes <strong class="text-blue-400">roda na sua máquina</strong> (Trilha 1), ele tem acesso ao sistema de arquivos: cria, edita, move e organiza arquivos no desktop. Vai muito além de "responder uma pergunta" — produz artefatos reais que ficam salvos no seu computador.</p>
-<div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden">
-<svg aria-label="O Hermes age no computador disparando ações reais: criar arquivos, abrir o navegador, rodar comandos no terminal e mover o cursor" class="w-full h-auto" role="img" viewbox="0 0 1000 250">
-<defs>
-<lineargradient id="m24-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient>
-<filter height="180%" id="m24-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="2.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m24-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m24-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m24-grid)" height="250" width="1000" x="0" y="0"></rect>
-<g filter="url(#m24-glow)"><rect fill="#0e1622" height="66" rx="15" stroke="url(#m24-grad)" stroke-width="2.6" width="200" x="60" y="92"></rect></g>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="160" y="122">🖥️ Hermes</text>
-<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle" x="160" y="144">no seu PC</text>
-<g fill="none" opacity="0.6" stroke="#697B93" stroke-width="2">
-<path d="M260,110 L440,46" marker-end="url(#m24-ahc)"></path>
-<path d="M260,120 L440,105" marker-end="url(#m24-ahc)"></path>
-<path d="M260,135 L440,165" marker-end="url(#m24-ahc)"></path>
-<path d="M260,145 L440,222" marker-end="url(#m24-ahc)"></path>
-</g>
-<g fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="28"></rect><text text-anchor="middle" x="545" y="51">📂 criar arquivo</text></g>
-<g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="88"></rect><text text-anchor="middle" x="545" y="111">🌐 abrir browser</text></g>
-<g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="148"></rect><text text-anchor="middle" x="545" y="171">⌨️ rodar bash</text></g>
-<g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="206"></rect><text text-anchor="middle" x="545" y="229">🖱️ mover cursor</text></g>
-</g>
-<g fill="none" opacity="0.55" stroke="#60a5fa" stroke-width="2">
-<path d="M650,46 C760,46 780,125 850,125" marker-end="url(#m24-ahc)"></path>
-<path d="M650,106 C760,106 780,125 850,125" marker-end="url(#m24-ahc)"></path>
-<path d="M650,166 C760,166 780,125 850,125" marker-end="url(#m24-ahc)"></path>
-<path d="M650,224 C760,224 780,125 850,125" marker-end="url(#m24-ahc)"></path>
-</g>
-<g filter="url(#m24-glow)"><rect fill="#0e1622" height="50" rx="12" stroke="#60a5fa" stroke-width="2.4" width="110" x="850" y="100"></rect></g>
-<text fill="#93c5fd" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="905" y="130">tarefa feita</text>
-</svg>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300">Agir no PC vale para tarefas que você faria à mêo: organizar uma pasta de downloads, gerar um arquivo a partir de uma conversa, renomear lotes. Comece por tarefas reversíveis.</p>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🌐 Browser vision — DevTools nativo</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O Hermes navega usando <strong class="text-blue-400">Chrome DevTools nativo</strong> e <strong class="text-blue-400">leitura visual da tela</strong>. Ele "vê" a página como você vê — nêo depende só do HTML cru, entende o layout renderizado. É o que permite agir em sites que nêo têm API.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden mb-6">
-<div class="bg-dark-700 px-4 py-2 flex items-center justify-between">
-<div class="flex items-center space-x-2"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span></div>
-<span class="text-xs text-neutral-400">recriaçêo ilustrativa — nêo é screenshot real</span>
-</div>
-<div class="p-6 font-mono text-sm space-y-2">
-<p class="text-blue-400">› hermes: abrindo navegador (browser vision)…</p>
-<p class="text-neutral-300">› lendo tela: identifiquei o campo "buscar"</p>
-<p class="text-neutral-300">› digitando: "passagem Dubai → Toronto"</p>
-<p class="text-neutral-300">› clicando no botêo "filtrar por preço" 🖱️</p>
-<p class="text-emerald-400">✓ 3 opções encontradas, abrindo a mais barata</p>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que "vision" e nêo só HTML</h3>
-<ul class="space-y-2 text-neutral-300">
-<li>Funciona mesmo em sites pesados de JavaScript</li>
-<li>Entende botões e menus que o HTML cru nêo revela</li>
-<li>Aproxima o agente do comportamento humano de navegar</li>
-</ul>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">⌨️ Bash — terminal de verdade</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O Hermes executa comandos no <strong class="text-blue-400">terminal (bash)</strong>. Isso dá poder de automaçêo real: instalar coisas, mover arquivos em lote, rodar scripts. É a mesma porta que você usa para guardar API keys no env (módulo 2.3).</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-sm font-semibold text-neutral-400 mb-3">Exemplo de uso de bash (ilustrativo)</h3>
-<pre class="font-mono text-sm text-blue-400 bg-dark-900 rounded-lg p-4 overflow-x-auto"># "organize meus downloads por tipo"
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 2.4 · Ações no Computador | Hermes 21C</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-red-900\/20{background-color:rgba(220,38,38,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(220,38,38,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha2/modulo-2-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha2/modulo-2-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operação</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span> <span class="text-blue-400">Módulo 2.4</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.4</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🖥️ Ações no Computador</h1> <p class="text-lg text-neutral-400 max-w-3xl">"Browser, bash, cursor real." Como vive no seu PC, o Hermes não só responde — ele age: cria arquivos, navega com visão de tela, executa comandos e move o cursor de verdade. Poder real, que pede responsabilidade.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">22</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Interm.</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📂 Cria e organiza arquivos no desktop</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Como o Hermes <strong class="text-blue-400">roda na sua máquina</strong> (Trilha 1), ele tem acesso ao sistema de arquivos: cria, edita, move e organiza arquivos no desktop. Vai muito além de "responder uma pergunta" — produz artefatos reais que ficam salvos no seu computador.</p> <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden"> <svg aria-label="O Hermes age no computador disparando ações reais: criar arquivos, abrir o navegador, rodar comandos no terminal e mover o cursor" class="w-full h-auto" role="img" viewbox="0 0 1000 250"> <defs> <lineargradient id="m24-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient> <filter height="180%" id="m24-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="2.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m24-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.12" r="1.3"></circle></pattern> <marker id="m24-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m24-grid)" height="250" width="1000" x="0" y="0"></rect> <g filter="url(#m24-glow)"><rect fill="#0e1622" height="66" rx="15" stroke="url(#m24-grad)" stroke-width="2.6" width="200" x="60" y="92"></rect></g> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="160" y="122">🖥️ Hermes</text> <text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12.5" text-anchor="middle" x="160" y="144">no seu PC</text> <g fill="none" opacity="0.6" stroke="#697B93" stroke-width="2"> <path d="M260,110 L440,46" marker-end="url(#m24-ahc)"></path> <path d="M260,120 L440,105" marker-end="url(#m24-ahc)"></path> <path d="M260,135 L440,165" marker-end="url(#m24-ahc)"></path> <path d="M260,145 L440,222" marker-end="url(#m24-ahc)"></path> </g> <g fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13" font-weight="600"> <g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="28"></rect><text text-anchor="middle" x="545" y="51">📂 criar arquivo</text></g> <g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="88"></rect><text text-anchor="middle" x="545" y="111">🌐 abrir browser</text></g> <g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="148"></rect><text text-anchor="middle" x="545" y="171">⌨️ rodar bash</text></g> <g><rect fill="#0e1b26" height="36" rx="9" stroke="#697B93" stroke-width="2" width="210" x="440" y="206"></rect><text text-anchor="middle" x="545" y="229">🖱️ mover cursor</text></g> </g> <g fill="none" opacity="0.55" stroke="#60a5fa" stroke-width="2"> <path d="M650,46 C760,46 780,125 850,125" marker-end="url(#m24-ahc)"></path> <path d="M650,106 C760,106 780,125 850,125" marker-end="url(#m24-ahc)"></path> <path d="M650,166 C760,166 780,125 850,125" marker-end="url(#m24-ahc)"></path> <path d="M650,224 C760,224 780,125 850,125" marker-end="url(#m24-ahc)"></path> </g> <g filter="url(#m24-glow)"><rect fill="#0e1622" height="50" rx="12" stroke="#60a5fa" stroke-width="2.4" width="110" x="850" y="100"></rect></g> <text fill="#93c5fd" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="905" y="130">tarefa feita</text> </svg> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Agir no PC vale para tarefas que você faria à mão: organizar uma pasta de downloads, gerar um arquivo a partir de uma conversa, renomear lotes. Comece por tarefas reversíveis.</p> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🌐 Browser vision — DevTools nativo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O Hermes navega usando <strong class="text-blue-400">Chrome DevTools nativo</strong> e <strong class="text-blue-400">leitura visual da tela</strong>. Ele "vê" a página como você vê — não depende só do HTML cru, entende o layout renderizado. É o que permite agir em sites que não têm API.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden mb-6"> <div class="bg-dark-700 px-4 py-2 flex items-center justify-between"> <div class="flex items-center space-x-2"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span></div> <span class="text-xs text-neutral-400">recriação ilustrativa — não é screenshot real</span> </div> <div class="p-6 font-mono text-sm space-y-2"> <p class="text-blue-400">› hermes: abrindo navegador (browser vision)…</p> <p class="text-neutral-300">› lendo tela: identifiquei o campo "buscar"</p> <p class="text-neutral-300">› digitando: "passagem Dubai → Toronto"</p> <p class="text-neutral-300">› clicando no botão "filtrar por preço" 🖱️</p> <p class="text-emerald-400">✓ 3 opções encontradas, abrindo a mais barata</p> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que "vision" e não só HTML</h3> <ul class="space-y-2 text-neutral-300"> <li>Funciona mesmo em sites pesados de JavaScript</li> <li>Entende botões e menus que o HTML cru não revela</li> <li>Aproxima o agente do comportamento humano de navegar</li> </ul> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">⌨️ Bash — terminal de verdade</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O Hermes executa comandos no <strong class="text-blue-400">terminal (bash)</strong>. Isso dá poder de automação real: instalar coisas, mover arquivos em lote, rodar scripts. É a mesma porta que você usa para guardar API keys no env (módulo 2.3).</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-sm font-semibold text-neutral-400 mb-3">Exemplo de uso de bash (ilustrativo)</h3> <pre class="font-mono text-sm text-blue-400 bg-dark-900 rounded-lg p-4 overflow-x-auto"># "organize meus downloads por tipo"
 mkdir -p ~/Downloads/{imagens,pdfs,zips}
 mv ~/Downloads/*.png ~/Downloads/imagens/
 mv ~/Downloads/*.pdf ~/Downloads/pdfs/
-mv ~/Downloads/*.zip ~/Downloads/zips/</pre>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Erro comum</h3>
-<p class="text-neutral-300">Pedir uma açêo destrutiva sem revisar (ex.: <code>rm -rf</code>). Bash nêo tem "desfazer". Prefira que o agente mostre o comando antes de executar, especialmente quando apaga ou sobrescreve.</p>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🖱️ Cursor real — nêo só screenshot</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A diferença que muita ferramenta nêo tem: o Hermes <strong class="text-blue-400">move o cursor de verdade</strong> e clica — agência real, nêo só tirar um print da tela. Combinado com browser vision e bash ("fused"), ele opera qualquer app, mesmo sem API.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Só screenshot</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Vê a tela, mas nêo consegue clicar</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Depende de você executar a açêo</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Te diz como fazer", nêo faz</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Cursor real (fused)</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Vê E clica E digita</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Conclui a tarefa sozinho</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>É um agente, nêo um conselheiro</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Conecta com a Trilha 1</h3>
-<p class="text-neutral-300">Esse é exatamente o conceito "agente, nêo chatbot": o cursor real é a prova física de que o Hermes <strong>faz</strong>, nêo só <strong>fala</strong>.</p>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🏃 Exemplo: a caminho da academia</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Cenário real: você saiu de casa, está a caminho da academia e lembra que esqueceu de fazer algo no computador. Manda uma mensagem pelo celular — e o Hermes <strong class="text-blue-400">executa no seu PC</strong>, mesmo você estando longe.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Você (no celular)</h4>
-<p class="text-neutral-300 text-sm">"Esqueci de salvar aquele relatório na pasta do cliente. Faz isso pra mim?"</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Hermes (no seu PC)</h4>
-<p class="text-neutral-300 text-sm">Localiza o arquivo, cria/abre a pasta certa, move e confirma — usando bash + visêo.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Resultado</h4>
-<p class="text-neutral-300 text-sm">"Feito. Movido para Clientes/Acme/Relatórios." Você nem parou de andar.</p>
-</div>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que isso é poderoso</h3>
-<p class="text-neutral-300">Junta "um cérebro, 22 bocas" (você fala pelo celular) com "ações no computador" (ele executa no PC). O canal de entrada e o local de açêo sêo desacoplados.</p>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">⚠️ Habilitar com responsabilidade</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Ações no computador se habilitam nas <strong class="text-blue-400">tools</strong> do Hermes. É uma feature poderosa — e poder pede cuidado. O princípio do <strong class="text-blue-400">menor acesso</strong> (Trilha 3, módulo 3.1) vale aqui: dê só o que for necessário.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Uso responsável</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Começar por ações reversíveis</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Revisar comandos destrutivos antes</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Habilitar só as tools que vai usar</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sinais de risco</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Liberar tudo "pra facilitar"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Deixar agir sem nenhuma revisêo</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Misturar com envio de email automático</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de bolso</h3>
-<p class="text-neutral-300">"Com grandes poderes vêm grandes responsabilidades." Quanto mais o agente pode fazer no seu PC, mais importante é o menor acesso. A Trilha 3 aprofunda segurança.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Arquivos</strong><span class="text-neutral-400"> — cria e organiza no desktop, com acesso ao sistema.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Browser vision</strong><span class="text-neutral-400"> — DevTools nativo + leitura visual da tela.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bash</strong><span class="text-neutral-400"> — automaçêo real; cuidado com comandos destrutivos.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Cursor real</strong><span class="text-neutral-400"> — move e clica de verdade (fused), nêo só print.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Responsabilidade</strong><span class="text-neutral-400"> — habilite nas tools com menor acesso (ver 3.1).</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3>
-<p class="text-neutral-300">2.5 — MCPs: o manual de instruções</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-5.html">Próximo Módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Hermes 21C · Módulo 2.4 · ARCKHÉ AI · 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+mv ~/Downloads/*.zip ~/Downloads/zips/</pre> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Erro comum</h3> <p class="text-neutral-300">Pedir uma ação destrutiva sem revisar (ex.: <code>rm -rf</code>). Bash não tem "desfazer". Prefira que o agente mostre o comando antes de executar, especialmente quando apaga ou sobrescreve.</p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🖱️ Cursor real — não só screenshot</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">A diferença que muita ferramenta não tem: o Hermes <strong class="text-blue-400">move o cursor de verdade</strong> e clica — agência real, não só tirar um print da tela. Combinado com browser vision e bash ("fused"), ele opera qualquer app, mesmo sem API.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Só screenshot</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Vê a tela, mas não consegue clicar</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Depende de você executar a ação</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Te diz como fazer", não faz</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Cursor real (fused)</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Vê E clica E digita</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Conclui a tarefa sozinho</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>É um agente, não um conselheiro</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Conecta com a Trilha 1</h3> <p class="text-neutral-300">Esse é exatamente o conceito "agente, não chatbot": o cursor real é a prova física de que o Hermes <strong>faz</strong>, não só <strong>fala</strong>.</p> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🏃 Exemplo: a caminho da academia</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Cenário real: você saiu de casa, está a caminho da academia e lembra que esqueceu de fazer algo no computador. Manda uma mensagem pelo celular — e o Hermes <strong class="text-blue-400">executa no seu PC</strong>, mesmo você estando longe.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Você (no celular)</h4> <p class="text-neutral-300 text-sm">"Esqueci de salvar aquele relatório na pasta do cliente. Faz isso pra mim?"</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Hermes (no seu PC)</h4> <p class="text-neutral-300 text-sm">Localiza o arquivo, cria/abre a pasta certa, move e confirma — usando bash + visão.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Resultado</h4> <p class="text-neutral-300 text-sm">"Feito. Movido para Clientes/Acme/Relatórios." Você nem parou de andar.</p> </div> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que isso é poderoso</h3> <p class="text-neutral-300">Junta "um cérebro, 22 bocas" (você fala pelo celular) com "ações no computador" (ele executa no PC). O canal de entrada e o local de ação são desacoplados.</p> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">⚠️ Habilitar com responsabilidade</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Ações no computador se habilitam nas <strong class="text-blue-400">tools</strong> do Hermes. É uma feature poderosa — e poder pede cuidado. O princípio do <strong class="text-blue-400">menor acesso</strong> (Trilha 3, módulo 3.1) vale aqui: dê só o que for necessário.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Uso responsável</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Começar por ações reversíveis</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Revisar comandos destrutivos antes</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Habilitar só as tools que vai usar</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sinais de risco</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Liberar tudo "pra facilitar"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Deixar agir sem nenhuma revisão</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Misturar com envio de email automático</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de bolso</h3> <p class="text-neutral-300">"Com grandes poderes vêm grandes responsabilidades." Quanto mais o agente pode fazer no seu PC, mais importante é o menor acesso. A Trilha 3 aprofunda segurança.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Arquivos</strong><span class="text-neutral-400"> — cria e organiza no desktop, com acesso ao sistema.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Browser vision</strong><span class="text-neutral-400"> — DevTools nativo + leitura visual da tela.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bash</strong><span class="text-neutral-400"> — automação real; cuidado com comandos destrutivos.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Cursor real</strong><span class="text-neutral-400"> — move e clica de verdade (fused), não só print.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Responsabilidade</strong><span class="text-neutral-400"> — habilite nas tools com menor acesso (ver 3.1).</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">2.5 — MCPs: o manual de instruções</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-5.html">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Hermes 21C · Módulo 2.4 · Arckhé · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -363,7 +44,45 @@ mv ~/Downloads/*.zip ~/Downloads/zips/</pre>
     themeToggle.addEventListener('click', () => {
       themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,323 +1,39 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.2 · O que é o Hermes | Hermes 21C</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    @keyframes wf-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .wf-a { animation: wf-pulse 2.6s ease-in-out infinite; }
-      .wf-a:nth-child(2){animation-delay:.25s} .wf-a:nth-child(3){animation-delay:.5s}
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220,38,38,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(220,38,38,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  </style>
-<link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operaçêo</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.2</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.2</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🐕 O que é o Hermes (e quando usar)</h1>
-<p class="text-lg text-neutral-400 max-w-3xl mb-8">Onde o Hermes se encaixa frente a Claude Code, OpenClaw e IDEs. A ideia que organiza tudo: o Hermes é seu cêo, nêo o contratado — mora com você, te conhece e melhora ano a ano.</p>
-<!-- SVG: cêo (persistente, cresce) × contratado (sessêo, esquece) -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden">
-<svg aria-label="O Hermes é um companheiro persistente que cresce ao longo do tempo; o contratado entrega uma sessêo e esquece" class="w-full h-auto" role="img" viewbox="0 0 1000 230">
-<defs>
-<lineargradient id="m12-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m12-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="3"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m12-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m12-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="m12-ahn" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#9ca3af"></path></marker>
-</defs>
-<rect fill="url(#m12-grid)" height="230" width="1000" x="0" y="0"></rect>
-<line opacity="0.4" stroke="#10b981" stroke-dasharray="7 7" stroke-width="1.5" x1="500" x2="500" y1="20" y2="210"></line>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="250" y="32">🐕 HERMES — cresce com você</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="750" y="32">👷 CONTRATADO — uma sessêo</text>
-<!-- left: ascending growth -->
-<path d="M70,180 L430,180" fill="none" opacity="0.4" stroke="#10b981" stroke-dasharray="6 6" stroke-width="1.5"></path>
-<g filter="url(#m12-glow)"><rect fill="#0e2018" height="34" rx="9" stroke="url(#m12-grad)" stroke-width="2" width="80" x="60" y="150"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="100" y="172">ano 1</text></g>
-<g filter="url(#m12-glow)"><rect fill="#0e2018" height="38" rx="10" stroke="url(#m12-grad)" stroke-width="2.2" width="90" x="190" y="120"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="235" y="144">ano 2</text></g>
-<g filter="url(#m12-glow)"><rect fill="#0e2018" height="44" rx="11" stroke="url(#m12-grad)" stroke-width="2.5" width="110" x="320" y="78"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="375" y="100">ano 3+</text><text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="375" y="115">te conhece</text></g>
-<!-- right: isolated sessions that reset -->
-<g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="60"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="84">job A → 🗑️</text></g>
-<g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="112"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="136">job B → 🗑️</text></g>
-<g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="164"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="188">job C → 🗑️</text></g>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="820" y="118">cada job começa</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="820" y="136">do zero</text>
-</svg>
-</div>
-<div class="grid grid-cols-4 gap-4 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">20</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🐕 Hermes = seu Labrador</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A analogia central: o Hermes é como seu <strong class="text-emerald-400">cêo</strong>. Ele <strong class="text-emerald-400">mora com você</strong>, te conhece e fica melhor ano após ano. Nêo é uma ferramenta que você liga e desliga: é uma relaçêo de longo prazo.</p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏡</span> O que "morar com você" significa</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Persistência: nêo esquece quem você é entre conversas</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Familiaridade: aprende seu jeito, suas rotinas, seus projetos</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Evoluçêo: cada mês fica mais útil, nêo menos</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300">Trate o Hermes como um companheiro de longo prazo: invista nele no início (memória, soul, integrações) e o retorno cresce com o tempo.</p>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">👷 Claude Code = o contratado</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-emerald-400">Claude Code</strong> é o contratado: excelente para um job específico, uma ferramenta de precisêo. Mas ele <strong class="text-emerald-400">nêo mora com você</strong> nem te lembra na próxima vez.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ O contratado é ótimo para</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Um trabalho técnico de precisêo (código)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas pontuais com começo, meio e fim</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Profundidade num projeto específico</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ O contratado NêO faz</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lembrar de você na próxima sessêo</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Acompanhar você no dia a dia</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Construir uma relaçêo de longo prazo</span></li>
-</ul>
-</div>
-</div>
-<p class="text-sm text-neutral-500"><strong>Importante:</strong> nêo é "melhor ou pior" — sêo papéis diferentes. O módulo 3.7 mostra como conectar os dois para que compartilhem memória.</p>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🛋️ OpenClaw &amp; anti-gravity</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Para completar o mapa: o <strong class="text-emerald-400">OpenClaw</strong> é o colega de quarto e o <strong class="text-emerald-400">anti-gravity</strong> é sua IDE/parceiro de código. Cada peça do ecossistema cumpre um papel.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🐕</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Hermes — seu cêo</h4><p class="text-neutral-300 text-sm">Mora com você, te conhece, melhora com o tempo. Companheiro persistente.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">👷</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Claude Code — o contratado</h4><p class="text-neutral-300 text-sm">Ferramenta de precisêo para um job; nêo te lembra depois.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🛋️</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">OpenClaw — colega de quarto</h4><p class="text-neutral-300 text-sm">Divide o espaço com você no fluxo de trabalho.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🧑‍💻</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">anti-gravity — sua IDE/parceiro</h4><p class="text-neutral-300 text-sm">O ambiente onde você programa lado a lado com a IA.</p></div>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📈 Quanto mais você usa, mais te conhece</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A essência do Hermes: <strong class="text-emerald-400">quanto mais você usa, mais ele te conhece</strong> — e mais útil fica. O valor é composto: cresce com o tempo, nêo aparece de uma vez no primeiro dia.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Efeito de acúmulo</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Dia 1</strong> — um agente genérico, capaz mas que nêo te conhece</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semanas depois</strong> — sabe seus projetos, contatos e preferências</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Meses depois</strong> — antecipa o que você precisa antes de pedir</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300">Nêo julgue o Hermes pelo primeiro uso. O ganho real aparece quando ele já acumulou contexto sobre você — a memória (Trilha 2) é o motor disso.</p>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">🏃 Quando usar Hermes (e quando nêo)</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Regra simples: use o Hermes quando estiver <strong class="text-emerald-400">móvel</strong> — café, academia, no celular. Use ferramentas de desktop quando estiver <strong class="text-emerald-400">na mesa</strong>, com foco e teclado.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Prefira o Hermes</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Longe da mesa (café, academia, rua)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Pelo celular, em movimento</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas que dependem do seu contexto pessoal</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Prefira desktop tools</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sessêo longa de código na mesa</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quando precisa de IDE e teclado</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Trabalho de precisêo num projeto técnico</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🎨 Design ethos: viver com você</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O princípio de design do Hermes é <strong class="text-emerald-400">viver com você e melhorar com o tempo</strong> — nêo ser uma ferramenta descartável. Esse ethos explica praticamente todas as outras decisões do produto.</p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧬</span> O ethos em decisões concretas</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Memória local</strong> (Trilha 2) — para acumular contexto sobre você</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Soul.md</strong> — para ter a sua personalidade e o seu jeito</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Backup no GitHub</strong> (Trilha 3) — para nunca perder a relaçêo construída</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300">Sempre que uma decisêo do Hermes parecer estranha, pergunte: "isso ajuda ele a viver comigo e melhorar?" — normalmente a resposta explica o porquê.</p>
-</div>
-</section>
-<!-- TÓPICO 7 -->
-<section class="mb-16" id="topico-7">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span><h2 class="text-2xl font-bold">🧯 Erros comuns &amp; o mapa de bolso</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Antes de fechar: os tropeços mais frequentes de quem começa — e uma referência rápida de qual ferramenta usar para cada situaçêo.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Faça</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Dê tempo: o valor cresce com o uso</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Invista cedo em memória e soul</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Escolha a ferramenta pelo contexto (móvel x mesa)</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Evite</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar "mágica" no primeiro dia</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar que o Claude Code te lembre depois</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usar o Hermes para o que pede IDE e teclado</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h3 class="text-sm font-semibold text-neutral-400 mb-3">Mapa de bolso (qual ferramenta usar)</h3>
-<pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">móvel / acompanha você / contexto pessoal  -&gt; 🐕 Hermes
-job técnico de precisêo / sessêo única      -&gt; 👷 Claude Code
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.2 · O que é o Hermes | Hermes 21C</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}@keyframes wf-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.wf-a{animation:wf-pulse 2.6s ease-in-out infinite}.wf-a:nth-child(2){animation-delay:.25s}.wf-a:nth-child(3){animation-delay:.5s}}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-red-900\/20{background-color:rgba(220,38,38,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(220,38,38,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operação</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span> <span class="text-emerald-400">Módulo 1.2</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🐕 O que é o Hermes (e quando usar)</h1> <p class="text-lg text-neutral-400 max-w-3xl mb-8">Onde o Hermes se encaixa frente a Claude Code, OpenClaw e IDEs. A ideia que organiza tudo: o Hermes é seu cão, não o contratado — mora com você, te conhece e melhora ano a ano.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden"> <svg aria-label="O Hermes é um companheiro persistente que cresce ao longo do tempo; o contratado entrega uma sessão e esquece" class="w-full h-auto" role="img" viewbox="0 0 1000 230"> <defs> <lineargradient id="m12-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m12-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="3"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m12-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="m12-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> <marker id="m12-ahn" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#9ca3af"></path></marker> </defs> <rect fill="url(#m12-grid)" height="230" width="1000" x="0" y="0"></rect> <line opacity="0.4" stroke="#10b981" stroke-dasharray="7 7" stroke-width="1.5" x1="500" x2="500" y1="20" y2="210"></line> <text fill="#34d399" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="250" y="32">🐕 HERMES — cresce com você</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="750" y="32">👷 CONTRATADO — uma sessão</text> <path d="M70,180 L430,180" fill="none" opacity="0.4" stroke="#10b981" stroke-dasharray="6 6" stroke-width="1.5"></path> <g filter="url(#m12-glow)"><rect fill="#0e2018" height="34" rx="9" stroke="url(#m12-grad)" stroke-width="2" width="80" x="60" y="150"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="100" y="172">ano 1</text></g> <g filter="url(#m12-glow)"><rect fill="#0e2018" height="38" rx="10" stroke="url(#m12-grad)" stroke-width="2.2" width="90" x="190" y="120"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="235" y="144">ano 2</text></g> <g filter="url(#m12-glow)"><rect fill="#0e2018" height="44" rx="11" stroke="url(#m12-grad)" stroke-width="2.5" width="110" x="320" y="78"></rect><text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="375" y="100">ano 3+</text><text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="375" y="115">te conhece</text></g> <g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="60"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="84">job A → 🗑️</text></g> <g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="112"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="136">job B → 🗑️</text></g> <g><rect fill="#26201a" height="40" rx="10" stroke="#9ca3af" stroke-width="2" width="120" x="565" y="164"></rect><text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="625" y="188">job C → 🗑️</text></g> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="820" y="118">cada job começa</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="820" y="136">do zero</text> </svg> </div> <div class="grid grid-cols-4 gap-4 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">20</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🐕 Hermes = seu Labrador</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">A analogia central: o Hermes é como seu <strong class="text-emerald-400">cão</strong>. Ele <strong class="text-emerald-400">mora com você</strong>, te conhece e fica melhor ano após ano. Não é uma ferramenta que você liga e desliga: é uma relação de longo prazo.</p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏡</span> O que "morar com você" significa</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Persistência: não esquece quem você é entre conversas</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Familiaridade: aprende seu jeito, suas rotinas, seus projetos</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Evolução: cada mês fica mais útil, não menos</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Trate o Hermes como um companheiro de longo prazo: invista nele no início (memória, soul, integrações) e o retorno cresce com o tempo.</p> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">👷 Claude Code = o contratado</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-emerald-400">Claude Code</strong> é o contratado: excelente para um job específico, uma ferramenta de precisão. Mas ele <strong class="text-emerald-400">não mora com você</strong> nem te lembra na próxima vez.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O contratado é ótimo para</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Um trabalho técnico de precisão (código)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas pontuais com começo, meio e fim</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Profundidade num projeto específico</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O contratado Não faz</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lembrar de você na próxima sessão</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Acompanhar você no dia a dia</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Construir uma relação de longo prazo</span></li> </ul> </div> </div> <p class="text-sm text-neutral-500"><strong>Importante:</strong> não é "melhor ou pior" — são papéis diferentes. O módulo 3.7 mostra como conectar os dois para que compartilhem memória.</p> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🛋️ OpenClaw &amp; anti-gravity</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Para completar o mapa: o <strong class="text-emerald-400">OpenClaw</strong> é o colega de quarto e o <strong class="text-emerald-400">anti-gravity</strong> é sua IDE/parceiro de código. Cada peça do ecossistema cumpre um papel.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🐕</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Hermes — seu cão</h4><p class="text-neutral-300 text-sm">Mora com você, te conhece, melhora com o tempo. Companheiro persistente.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">👷</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Claude Code — o contratado</h4><p class="text-neutral-300 text-sm">Ferramenta de precisão para um job; não te lembra depois.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🛋️</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">OpenClaw — colega de quarto</h4><p class="text-neutral-300 text-sm">Divide o espaço com você no fluxo de trabalho.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">🧑‍💻</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">anti-gravity — sua IDE/parceiro</h4><p class="text-neutral-300 text-sm">O ambiente onde você programa lado a lado com a IA.</p></div> </div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📈 Quanto mais você usa, mais te conhece</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">A essência do Hermes: <strong class="text-emerald-400">quanto mais você usa, mais ele te conhece</strong> — e mais útil fica. O valor é composto: cresce com o tempo, não aparece de uma vez no primeiro dia.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Efeito de acúmulo</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Dia 1</strong> — um agente genérico, capaz mas que não te conhece</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semanas depois</strong> — sabe seus projetos, contatos e preferências</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Meses depois</strong> — antecipa o que você precisa antes de pedir</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Não julgue o Hermes pelo primeiro uso. O ganho real aparece quando ele já acumulou contexto sobre você — a memória (Trilha 2) é o motor disso.</p> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">🏃 Quando usar Hermes (e quando não)</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Regra simples: use o Hermes quando estiver <strong class="text-emerald-400">móvel</strong> — café, academia, no celular. Use ferramentas de desktop quando estiver <strong class="text-emerald-400">na mesa</strong>, com foco e teclado.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Prefira o Hermes</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Longe da mesa (café, academia, rua)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Pelo celular, em movimento</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas que dependem do seu contexto pessoal</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Prefira desktop tools</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sessão longa de código na mesa</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quando precisa de IDE e teclado</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Trabalho de precisão num projeto técnico</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🎨 Design ethos: viver com você</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">O princípio de design do Hermes é <strong class="text-emerald-400">viver com você e melhorar com o tempo</strong> — não ser uma ferramenta descartável. Esse ethos explica praticamente todas as outras decisões do produto.</p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧬</span> O ethos em decisões concretas</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Memória local</strong> (Trilha 2) — para acumular contexto sobre você</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Soul.md</strong> — para ter a sua personalidade e o seu jeito</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Backup no GitHub</strong> (Trilha 3) — para nunca perder a relação construída</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Sempre que uma decisão do Hermes parecer estranha, pergunte: "isso ajuda ele a viver comigo e melhorar?" — normalmente a resposta explica o porquê.</p> </div> </section> <section class="mb-16" id="topico-7"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span><h2 class="text-2xl font-bold">🧯 Erros comuns &amp; o mapa de bolso</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Antes de fechar: os tropeços mais frequentes de quem começa — e uma referência rápida de qual ferramenta usar para cada situação.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Faça</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Dê tempo: o valor cresce com o uso</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Invista cedo em memória e soul</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Escolha a ferramenta pelo contexto (móvel x mesa)</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Evite</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar "mágica" no primeiro dia</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar que o Claude Code te lembre depois</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usar o Hermes para o que pede IDE e teclado</span></li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h3 class="text-sm font-semibold text-neutral-400 mb-3">Mapa de bolso (qual ferramenta usar)</h3> <pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">móvel / acompanha você / contexto pessoal  -&gt; 🐕 Hermes
+job técnico de precisão / sessão única      -&gt; 👷 Claude Code
 colega no fluxo de trabalho                 -&gt; 🛋️ OpenClaw
-ambiente de código lado a lado              -&gt; 🧑‍💻 anti-gravity (IDE)</pre>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Seu cêo</strong><span class="text-neutral-400"> — mora com você, te conhece, melhora ano a ano.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">O contratado</strong><span class="text-neutral-400"> — Claude Code: ótimo para um job, nêo te lembra.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Ecossistema</strong><span class="text-neutral-400"> — OpenClaw (colega de quarto), anti-gravity (IDE).</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Valor composto</strong><span class="text-neutral-400"> — quanto mais usa, mais te conhece.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Quando usar</strong><span class="text-neutral-400"> — móvel = Hermes; mesa = desktop tools.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3>
-<p class="text-neutral-300">1.3 — Um Cérebro, 22 Bocas</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-3.html">Próximo Módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Hermes 21C · Módulo 1.2 · ARCKHÉ AI · 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+ambiente de código lado a lado              -&gt; 🧑‍💻 anti-gravity (IDE)</pre> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Seu cão</strong><span class="text-neutral-400"> — mora com você, te conhece, melhora ano a ano.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">O contratado</strong><span class="text-neutral-400"> — Claude Code: ótimo para um job, não te lembra.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Ecossistema</strong><span class="text-neutral-400"> — OpenClaw (colega de quarto), anti-gravity (IDE).</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Valor composto</strong><span class="text-neutral-400"> — quanto mais usa, mais te conhece.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Quando usar</strong><span class="text-neutral-400"> — móvel = Hermes; mesa = desktop tools.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.3 — Um Cérebro, 22 Bocas</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-3.html">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Hermes 21C · Módulo 1.2 · Arckhé · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -327,7 +43,45 @@ ambiente de código lado a lado              -&gt; 🧑‍💻 anti-gravity (IDE
     themeToggle.addEventListener('click', () => {
       themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

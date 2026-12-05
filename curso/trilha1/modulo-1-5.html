@@ -1,356 +1,43 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.5 · OAuth vs API Key | Hermes 21C</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220,38,38,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(220,38,38,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operaçêo</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.5</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.5</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🔑 OAuth vs API Key</h1>
-<p class="text-lg text-neutral-400 max-w-3xl mb-8">As duas formas de conectar um modelo ao Hermes. OAuth é o botêo que você pega de volta; a API key é a chave que você guarda e pode rotacionar. Saber qual usar evita erro de setup.</p>
-<!-- SVG: fluxo de decisêo OAuth × API key -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden">
-<svg aria-label="Fluxo de decisêo: se o provedor oferece OAuth, você faz login no navegador; senêo, cola uma API key que vive no servidor e pode ser rotacionada" class="w-full h-auto" role="img" viewbox="0 0 1000 250">
-<defs>
-<lineargradient id="m15-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m15-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="3"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m15-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m15-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="m15-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m15-grid)" height="250" width="1000" x="0" y="0"></rect>
-<!-- pergunta -->
-<g filter="url(#m15-glow)"><rect fill="#0e2018" height="66" rx="14" stroke="url(#m15-grad)" stroke-width="2.5" width="200" x="40" y="92"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="140" y="120">O provedor</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="140" y="140">oferece OAuth?</text>
-<!-- sim -->
-<g fill="none" opacity="0.75" stroke="#34d399" stroke-width="2"><path d="M240,110 C320,110 340,60 430,60" marker-end="url(#m15-ah)"></path></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="330" y="78">SIM</text>
-<!-- nao -->
-<g fill="none" opacity="0.7" stroke="#697B93" stroke-width="2"><path d="M240,140 C320,140 340,190 430,190" marker-end="url(#m15-ahc)"></path></g>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="330" y="174">NêO</text>
-<!-- OAuth box -->
-<g filter="url(#m15-glow)"><rect fill="#0e2018" height="58" rx="13" stroke="url(#m15-grad)" stroke-width="2.4" width="230" x="430" y="32"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="545" y="58">🔘 OAuth</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="545" y="78">login + Allow no navegador</text>
-<g fill="none" opacity="0.65" stroke="#34d399" stroke-width="2"><path d="M660,61 L720,61" marker-end="url(#m15-ah)"></path></g>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="48">Grok, ChatGPT</text>
-<text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="70">revogável: pega de volta</text>
-<!-- API key box -->
-<g filter="url(#m15-glow)"><rect fill="#0e1b26" height="58" rx="13" stroke="#697B93" stroke-width="2.4" width="230" x="430" y="160"></rect></g>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="545" y="186">🗝️ API Key</text>
-<text fill="#bfe6ff" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle" x="545" y="206">sk-xxxx... no servidor</text>
-<g fill="none" opacity="0.6" stroke="#697B93" stroke-width="2"><path d="M660,189 L720,189" marker-end="url(#m15-ahc)"></path></g>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="176">Claude e outros</text>
-<text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="198">rotacionável: a antiga morre</text>
-</svg>
-</div>
-<div class="grid grid-cols-4 gap-4 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">20</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔘 O que é OAuth</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">No <strong class="text-emerald-400">OAuth</strong>, abre o navegador, você faz login e clica <strong class="text-emerald-400">"Allow"</strong>. A conexêo fica pronta — sem manusear nenhuma chave. É o método mais simples e seguro quando disponível.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Abre o navegador</h4><p class="text-neutral-300 text-sm">O Hermes te leva à página do provedor.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Faz login e clica "Allow"</h4><p class="text-neutral-300 text-sm">Você autoriza o acesso com a sua conta.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Conexêo pronta</h4><p class="text-neutral-300 text-sm">Sem chave nenhuma para guardar; dá para revogar quando quiser.</p></div>
-</div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🗝️ O que é API Key</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Uma <strong class="text-emerald-400">API key</strong> é uma string de caracteres que vive num servidor e dá acesso a <strong class="text-emerald-400">todos os modelos</strong> do provedor. É a forma usada quando nêo há OAuth.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-sm font-semibold text-neutral-400 mb-3">Como uma API key se parece (ilustrativo)</h3>
-<pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">sk-or-v1-3f9a...   ← string secreta, vive no servidor
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.5 · OAuth vs API Key | Hermes 21C</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-red-900\/20{background-color:rgba(220,38,38,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(220,38,38,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-hermes21c/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🪽</span><span class="font-bold text-lg hidden sm:inline">Hermes 21C</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Capacidades</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Poder &amp; Operação</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span> <span class="text-emerald-400">Módulo 1.5</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.5</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔑 OAuth vs API Key</h1> <p class="text-lg text-neutral-400 max-w-3xl mb-8">As duas formas de conectar um modelo ao Hermes. OAuth é o botão que você pega de volta; a API key é a chave que você guarda e pode rotacionar. Saber qual usar evita erro de setup.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden"> <svg aria-label="Fluxo de decisão: se o provedor oferece OAuth, você faz login no navegador; senão, cola uma API key que vive no servidor e pode ser rotacionada" class="w-full h-auto" role="img" viewbox="0 0 1000 250"> <defs> <lineargradient id="m15-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m15-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="3"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m15-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="m15-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> <marker id="m15-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m15-grid)" height="250" width="1000" x="0" y="0"></rect> <g filter="url(#m15-glow)"><rect fill="#0e2018" height="66" rx="14" stroke="url(#m15-grad)" stroke-width="2.5" width="200" x="40" y="92"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="140" y="120">O provedor</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" x="140" y="140">oferece OAuth?</text> <g fill="none" opacity="0.75" stroke="#34d399" stroke-width="2"><path d="M240,110 C320,110 340,60 430,60" marker-end="url(#m15-ah)"></path></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="330" y="78">SIM</text> <g fill="none" opacity="0.7" stroke="#697B93" stroke-width="2"><path d="M240,140 C320,140 340,190 430,190" marker-end="url(#m15-ahc)"></path></g> <text fill="#697B93" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="330" y="174">Não</text> <g filter="url(#m15-glow)"><rect fill="#0e2018" height="58" rx="13" stroke="url(#m15-grad)" stroke-width="2.4" width="230" x="430" y="32"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="545" y="58">🔘 OAuth</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="545" y="78">login + Allow no navegador</text> <g fill="none" opacity="0.65" stroke="#34d399" stroke-width="2"><path d="M660,61 L720,61" marker-end="url(#m15-ah)"></path></g> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="48">Grok, ChatGPT</text> <text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="70">revogável: pega de volta</text> <g filter="url(#m15-glow)"><rect fill="#0e1b26" height="58" rx="13" stroke="#697B93" stroke-width="2.4" width="230" x="430" y="160"></rect></g> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="545" y="186">🗝️ API Key</text> <text fill="#bfe6ff" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle" x="545" y="206">sk-xxxx... no servidor</text> <g fill="none" opacity="0.6" stroke="#697B93" stroke-width="2"><path d="M660,189 L720,189" marker-end="url(#m15-ahc)"></path></g> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="176">Claude e outros</text> <text fill="#e5e7eb" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="800" y="198">rotacionável: a antiga morre</text> </svg> </div> <div class="grid grid-cols-4 gap-4 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">20</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔘 O que é OAuth</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">No <strong class="text-emerald-400">OAuth</strong>, abre o navegador, você faz login e clica <strong class="text-emerald-400">"Allow"</strong>. A conexão fica pronta — sem manusear nenhuma chave. É o método mais simples e seguro quando disponível.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Abre o navegador</h4><p class="text-neutral-300 text-sm">O Hermes te leva à página do provedor.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Faz login e clica "Allow"</h4><p class="text-neutral-300 text-sm">Você autoriza o acesso com a sua conta.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"><h4 class="font-semibold text-white mb-2">Conexão pronta</h4><p class="text-neutral-300 text-sm">Sem chave nenhuma para guardar; dá para revogar quando quiser.</p></div> </div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🗝️ O que é API Key</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Uma <strong class="text-emerald-400">API key</strong> é uma string de caracteres que vive num servidor e dá acesso a <strong class="text-emerald-400">todos os modelos</strong> do provedor. É a forma usada quando não há OAuth.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-sm font-semibold text-neutral-400 mb-3">Como uma API key se parece (ilustrativo)</h3> <pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">sk-or-v1-3f9a...   ← string secreta, vive no servidor
 # dá acesso a todos os modelos do provedor
-# fonte de modelos para comparar: openrouter.ai/models</pre>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Características</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>É uma string secreta — trate como senha</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Dá acesso amplo aos modelos do provedor</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Vive num servidor, nêo no seu navegador</span></li>
-</ul>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔁 Rotacionar chaves</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Você pode <strong class="text-emerald-400">rotacionar a API key a qualquer momento</strong>. Ao rotacionar, a chave antiga <strong class="text-emerald-400">nunca mais funciona</strong> — é a sua defesa se uma chave vazar.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Quando rotacionar</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Suspeita de vazamento</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Colou a chave por engano em algum lugar</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rotina periódica de segurança</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ O que NêO esquecer</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>A chave antiga para de funcionar na hora</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Atualize onde a chave estava em uso</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nunca cole a chave no chat (Trilha 2/3)</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🧭 Quem usa o quê</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Nem todo provedor oferece OAuth. <strong class="text-emerald-400">Grok e ChatGPT</strong> conectam via OAuth; o <strong class="text-emerald-400">Claude NêO oferece OAuth</strong> — só via API key.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">🔘 Via OAuth</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">•</span><span>Grok</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">•</span><span>ChatGPT</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">🗝️ Via API Key</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Claude (nêo dá OAuth)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>OpenRouter e a maioria dos demais</span></li>
-</ul>
-</div>
-</div>
-<p class="text-sm text-neutral-500"><strong>Evita frustraçêo:</strong> nêo procure um botêo de OAuth para o Claude — ele simplesmente nêo existe. Use API key.</p>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">⚙️ homes setup: o fluxo no terminal</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Na prática, os dois métodos se encontram no comando <strong class="text-emerald-400">homes setup</strong>: você escolhe o provider e entêo faz OAuth (reauthenticate) ou cola a API key.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-sm font-semibold text-neutral-400 mb-3">Fluxo ilustrativo</h3>
-<pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">$ homes setup
+# fonte de modelos para comparar: openrouter.ai/models</pre> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Características</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>É uma string secreta — trate como senha</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Dá acesso amplo aos modelos do provedor</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Vive num servidor, não no seu navegador</span></li> </ul> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔁 Rotacionar chaves</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Você pode <strong class="text-emerald-400">rotacionar a API key a qualquer momento</strong>. Ao rotacionar, a chave antiga <strong class="text-emerald-400">nunca mais funciona</strong> — é a sua defesa se uma chave vazar.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Quando rotacionar</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Suspeita de vazamento</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Colou a chave por engano em algum lugar</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rotina periódica de segurança</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não esquecer</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>A chave antiga para de funcionar na hora</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Atualize onde a chave estava em uso</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nunca cole a chave no chat (Trilha 2/3)</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🧭 Quem usa o quê</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Nem todo provedor oferece OAuth. <strong class="text-emerald-400">Grok e ChatGPT</strong> conectam via OAuth; o <strong class="text-emerald-400">Claude Não oferece OAuth</strong> — só via API key.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">🔘 Via OAuth</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">•</span><span>Grok</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">•</span><span>ChatGPT</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">🗝️ Via API Key</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Claude (não dá OAuth)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>OpenRouter e a maioria dos demais</span></li> </ul> </div> </div> <p class="text-sm text-neutral-500"><strong>Evita frustração:</strong> não procure um botão de OAuth para o Claude — ele simplesmente não existe. Use API key.</p> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">⚙️ homes setup: o fluxo no terminal</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Na prática, os dois métodos se encontram no comando <strong class="text-emerald-400">homes setup</strong>: você escolhe o provider e então faz OAuth (reauthenticate) ou cola a API key.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-sm font-semibold text-neutral-400 mb-3">Fluxo ilustrativo</h3> <pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">$ homes setup
 ? Escolha o provider:  &gt; OpenRouter / OpenAI / xAI / Anthropic ...
 ? Método:              &gt; OAuth (reauthenticate)  |  Colar API key
 # OAuth  -&gt; abre o navegador, login, Allow
-# API key -&gt; cola a string (ex.: de openrouter.ai/models)</pre>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300">Quando der "reauthenticate", é só refazer o OAuth — login e Allow de novo. Nêo há chave para procurar.</p>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">⚖️ A analogia da chave</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A imagem que fixa tudo: <strong class="text-emerald-400">OAuth é o botêo que você pega de volta</strong> a qualquer momento; a <strong class="text-emerald-400">API key é uma chave</strong> que precisa ser guardada e pode ser rotacionada.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">🔘 OAuth = botêo</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nada para guardar</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você "desliga" a permissêo quando quiser</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mais conveniente</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">🗝️ API key = chave</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Precisa ser guardada com cuidado</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Pode ser rotacionada (a antiga morre)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Mais controle, mais responsabilidade</span></li>
-</ul>
-</div>
-</div>
-<p class="text-sm text-neutral-500"><strong>Resumo:</strong> conveniência vs controle. Os dois funcionam; escolha conforme o que o provedor oferece.</p>
-</section>
-<!-- TÓPICO 7 -->
-<section class="mb-16" id="topico-7">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span><h2 class="text-2xl font-bold">🛡️ Erros de segurança comuns</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Conectar modelos envolve credenciais. Os erros mais frequentes têm a ver com como você guarda (ou nêo) a sua chave.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Faça</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Prefira OAuth quando o provedor oferece</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Guarde a API key fora do chat (Trilha 2/3)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rotacione ao menor sinal de vazamento</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Nunca</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Colar a API key no chat (tudo é indexado)</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Reutilizar a mesma key em vários lugares sem controle</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Procurar OAuth onde ele nêo existe (ex.: Claude)</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h3 class="text-sm font-semibold text-neutral-400 mb-3">Resumo de bolso (ilustrativo)</h3>
-<pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">OAuth   = botêo (login + Allow)   -&gt; revogável, nada para guardar
-API key = chave (sk-xxxx no server) -&gt; rotacionável, guarde fora do chat</pre>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">OAuth</strong><span class="text-neutral-400"> — login no navegador + Allow; sem chave; revogável.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">API key</strong><span class="text-neutral-400"> — string secreta no servidor; acesso amplo aos modelos.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Rotaçêo</strong><span class="text-neutral-400"> — rotacionou, a chave antiga morre.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Quem usa o quê</strong><span class="text-neutral-400"> — Grok/ChatGPT: OAuth; Claude: só API key.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">homes setup</strong><span class="text-neutral-400"> — escolhe provider, OAuth ou cola a key.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3>
-<p class="text-neutral-300">1.6 — Escolhendo o Modelo</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-6.html">Próximo Módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Hermes 21C · Módulo 1.5 · ARCKHÉ AI · 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+# API key -&gt; cola a string (ex.: de openrouter.ai/models)</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Quando der "reauthenticate", é só refazer o OAuth — login e Allow de novo. Não há chave para procurar.</p> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">⚖️ A analogia da chave</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">A imagem que fixa tudo: <strong class="text-emerald-400">OAuth é o botão que você pega de volta</strong> a qualquer momento; a <strong class="text-emerald-400">API key é uma chave</strong> que precisa ser guardada e pode ser rotacionada.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">🔘 OAuth = botão</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nada para guardar</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você "desliga" a permissão quando quiser</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mais conveniente</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">🗝️ API key = chave</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Precisa ser guardada com cuidado</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Pode ser rotacionada (a antiga morre)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">•</span><span>Mais controle, mais responsabilidade</span></li> </ul> </div> </div> <p class="text-sm text-neutral-500"><strong>Resumo:</strong> conveniência vs controle. Os dois funcionam; escolha conforme o que o provedor oferece.</p> </section> <section class="mb-16" id="topico-7"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span><h2 class="text-2xl font-bold">🛡️ Erros de segurança comuns</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Conectar modelos envolve credenciais. Os erros mais frequentes têm a ver com como você guarda (ou não) a sua chave.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Faça</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Prefira OAuth quando o provedor oferece</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Guarde a API key fora do chat (Trilha 2/3)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rotacione ao menor sinal de vazamento</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Nunca</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Colar a API key no chat (tudo é indexado)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Reutilizar a mesma key em vários lugares sem controle</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Procurar OAuth onde ele não existe (ex.: Claude)</span></li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h3 class="text-sm font-semibold text-neutral-400 mb-3">Resumo de bolso (ilustrativo)</h3> <pre class="font-mono text-sm text-emerald-400 bg-dark-900 rounded-lg p-4 overflow-x-auto">OAuth   = botão (login + Allow)   -&gt; revogável, nada para guardar
+API key = chave (sk-xxxx no server) -&gt; rotacionável, guarde fora do chat</pre> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">OAuth</strong><span class="text-neutral-400"> — login no navegador + Allow; sem chave; revogável.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">API key</strong><span class="text-neutral-400"> — string secreta no servidor; acesso amplo aos modelos.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Rotação</strong><span class="text-neutral-400"> — rotacionou, a chave antiga morre.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Quem usa o quê</strong><span class="text-neutral-400"> — Grok/ChatGPT: OAuth; Claude: só API key.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">homes setup</strong><span class="text-neutral-400"> — escolhe provider, OAuth ou cola a key.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.6 — Escolhendo o Modelo</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-6.html">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Hermes 21C · Módulo 1.5 · Arckhé · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -360,7 +47,45 @@ API key = chave (sk-xxxx no server) -&gt; rotacionável, guarde fora do chat</pr
     themeToggle.addEventListener('click', () => {
       themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
