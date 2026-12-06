@@ -33,5 +33,5 @@ Material **didático e educacional**, não oficial. Hermes é um agente de IA se
 
 Baseado no vídeo "Todos os conceitos do Hermes explicados para pessoas comuns".
 
-Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-hermes21c).
+Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-hermes21c/).
 </content>
