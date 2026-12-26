@@ -1,10 +1,10 @@
-[![arckhe-hermes21c — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-hermes21c/)
+[![arckhe-hermes21c — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-hermes21c/guia/)
 
 # Hermes 21C — Todos os Conceitos do Hermes
 
 Os **21 conceitos do Hermes** (o agente de IA), do mais simples ao mais poderoso, explicados para pessoas comuns — com exemplos práticos e diagramas SVG.
 
-🔗 **Página:** https://linnoff88-dev.github.io/arckhe-hermes21c/
+🔗 **Página:** https://linnoff88-dev.github.io/arckhe-hermes21c/guia/
 
 ## O que é
 
@@ -33,5 +33,5 @@ Material **didático e educacional**, não oficial. Hermes é um agente de IA se
 
 Baseado no vídeo "Todos os conceitos do Hermes explicados para pessoas comuns".
 
-Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-hermes21c/).
+Parte do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-hermes21c/guia/).
 </content>
